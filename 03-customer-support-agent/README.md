@@ -12,6 +12,8 @@ An n8n portfolio workflow that analyzes a synthetic support message, classifies 
 
 ## Workflow
 
+[![A sample ticket passes through policy checks and local drafting before the workflow flags cases for review.](./screenshots/workflow-overview.png)](./screenshots/workflow-overview.svg)
+
 ```text
 Manual Trigger
   -> Mock Support Data + Demo Knowledge Base

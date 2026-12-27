@@ -12,6 +12,8 @@ An n8n portfolio workflow that analyzes a synthetic inbound email, classifies it
 
 ## Workflow
 
+[![A sample email is normalized and turned into a draft with review flags. No email is sent.](./screenshots/workflow-overview.png)](./screenshots/workflow-overview.svg)
+
 ```text
 Manual Trigger
   -> Mock Email Data

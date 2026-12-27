@@ -1,19 +1,21 @@
-# AI Automation Portfolio
+![JK Automation — AI Agents Portfolio](./assets/ai-agents-portfolio.png)
 
-[Lead qualification V2](01-ai-lead-qualification/v2/README.md) adds a ranked human review queue, input validation and replay checks. Its Python rules and disconnected n8n example run without a model. The original local Ollama walkthrough remains available below.
+Four local n8n workflows show how to combine explicit rules with Ollama. Each project includes a workflow export, synthetic inputs and test cases.
 
-Portfolio projects built for local n8n demonstrations with synthetic data.
+## Explore the workflows
 
-## Projects
+| [01 · AI Lead Qualification](./01-ai-lead-qualification/) | [02 · AI Email Assistant](./02-ai-email-assistant/) |
+| --- | --- |
+| [![AI Lead Qualification workflow](./01-ai-lead-qualification/screenshots/workflow-overview.png)](./01-ai-lead-qualification/) | [![AI Email Assistant workflow](./02-ai-email-assistant/screenshots/workflow-overview.png)](./02-ai-email-assistant/) |
+| Score a sample lead by rule and explain the result. | Classify an email and flag sensitive drafts for review. |
+| **[03 · Customer Support Agent](./03-customer-support-agent/)** | **[04 · AI Research Agent](./04-ai-research-agent/)** |
+| [![Customer Support Agent workflow](./03-customer-support-agent/screenshots/workflow-overview.png)](./03-customer-support-agent/) | [![AI Research Agent workflow](./04-ai-research-agent/screenshots/workflow-overview.png)](./04-ai-research-agent/) |
+| Apply escalation rules before drafting a reply. | Compare supplied sources and report gaps in the evidence. |
 
-1. [AI Lead Qualification](./01-ai-lead-qualification/) — working MVP with
-   rule-based scoring, validation, local Ollama explanation, and an importable
-   public n8n export.
-2. [AI Email Assistant](./02-ai-email-assistant/) — working MVP with local Ollama classification, draft generation, validation, and human-review guardrails.
-3. [Customer Support Agent](./03-customer-support-agent/) — working MVP with demo knowledge, escalation rules, local Ollama drafting, and safe human-review gates.
-4. [AI Research Agent](./04-ai-research-agent/) — working MVP with closed-set evidence synthesis, confidence scoring, source comparison, and human-review guardrails.
+## Lead qualification V2
 
-## Safety
+[Open the review queue](./01-ai-lead-qualification/v2/README.md) to rank leads, validate inputs and check for replays. Its Python rules and disconnected n8n example run without a model. The first project above covers the original Ollama workflow.
 
-The repository is designed for demo data only. No real customer records,
-production credentials, or cloud API keys belong in this repository.
+## Demo data
+
+Use synthetic records only. Keep customer information, production credentials and cloud API keys out of these examples.

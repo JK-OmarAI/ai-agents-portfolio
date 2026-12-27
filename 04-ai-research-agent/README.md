@@ -13,6 +13,8 @@ An n8n portfolio workflow that turns a synthetic research request and a small se
 
 ## Workflow
 
+[![A question and supplied sources go through evidence checks and summarization to produce a research brief.](./screenshots/workflow-overview.png)](./screenshots/workflow-overview.svg)
+
 ```text
 Manual Trigger
   -> Mock Research Request + Demo Sources

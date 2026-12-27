@@ -11,12 +11,15 @@ Local n8n portfolio project for qualifying demo leads with mock data only.
 - Runs locally in n8n
 - Produces a score, classification, and explanation for each demo lead
 
-## Current workflow in n8n
+## Local n8n workflow
 
-Manual Trigger -> Edit Fields (JSON mock lead) -> Code (score and classify)
-                                                   -> Basic LLM Chain -> Ollama Chat Model
+[![Manual n8n run with a sample lead, rule-based scoring, then a local Ollama explanation.](./screenshots/workflow-overview.png)](./screenshots/workflow-overview.svg)
 
-## Current test result
+The manual trigger loads a sample lead. The Code node checks the fields and calculates a score. The Basic LLM Chain uses a local Ollama model to explain the result and suggest a next step.
+
+## Sample result
+
+[![Sara Hassan scores 100 out of 100. Budget adds 30 points, timeline and problem description add 25 each, and company size adds 20.](./screenshots/qualification-output.png)](./screenshots/qualification-output.svg)
 
 The demo lead `Sara Hassan` from `Demo Startup` was processed successfully:
 
@@ -44,11 +47,6 @@ Import `01-ai-lead-qualification.public.n8n.json` into a local n8n instance.
 After import, select or create a local Ollama credential and choose an
 installed local model. The public export intentionally contains no credential
 secret. See `TEST-CASES.md` for manual demo scenarios.
-
-## Visuals
-
-- [Workflow overview](./screenshots/workflow-overview.svg)
-- [Qualification output](./screenshots/qualification-output.svg)
 
 ## Limitations
 
