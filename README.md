@@ -1,5 +1,7 @@
 # AI Automation Portfolio
 
+[Lead qualification V2](01-ai-lead-qualification/v2/README.md) adds a ranked human review queue, input validation and replay checks. Its Python rules and disconnected n8n example run without a model. The original local Ollama walkthrough remains available below.
+
 Portfolio projects built for local n8n demonstrations with synthetic data.
 
 ## Projects

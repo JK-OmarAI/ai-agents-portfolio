@@ -1,5 +1,7 @@
 # AI Lead Qualification
 
+[Lead qualification V2](v2/README.md) adds a ranked human review queue, input validation and replay checks. Its Python rules and disconnected n8n example run without a model. The original local Ollama walkthrough remains available below.
+
 Local n8n portfolio project for qualifying demo leads with mock data only.
 
 ## Scope
