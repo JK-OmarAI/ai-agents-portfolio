@@ -1,0 +1,296 @@
+{
+  "title": "AI Agents Portfolio",
+  "context": "n8n  /  LOCAL OLLAMA",
+  "summary": "Four manual workflows use sample inputs. The separate V2 scoring queue runs without a language model.",
+  "references": {
+    "1": {
+      "title": "Lead chain",
+      "spans": [
+        {
+          "file": "01-ai-lead-qualification/01-ai-lead-qualification.public.n8n.json",
+          "start": 1,
+          "end": 129
+        }
+      ]
+    },
+    "2": {
+      "title": "Email chain",
+      "spans": [
+        {
+          "file": "02-ai-email-assistant/02-ai-email-assistant.public.n8n.json",
+          "start": 1,
+          "end": 81
+        }
+      ]
+    },
+    "3": {
+      "title": "Support chain",
+      "spans": [
+        {
+          "file": "03-customer-support-agent/03-customer-support-agent.public.n8n.json",
+          "start": 1,
+          "end": 89
+        }
+      ]
+    },
+    "4": {
+      "title": "Research chain",
+      "spans": [
+        {
+          "file": "04-ai-research-agent/04-ai-research-agent.public.n8n.json",
+          "start": 1,
+          "end": 89
+        }
+      ]
+    },
+    "5": {
+      "title": "V2 rules",
+      "spans": [
+        {
+          "file": "01-ai-lead-qualification/v2/lead_processor.py",
+          "start": 205,
+          "end": 294
+        }
+      ]
+    }
+  },
+  "flow": [],
+  "branches": [],
+  "routes": [
+    {
+      "name": "01   Sales",
+      "nodes": [
+        {
+          "icon": "person",
+          "label": "Sample lead",
+          "detail": "Set fields",
+          "sources": [
+            "1"
+          ]
+        },
+        {
+          "icon": "calc",
+          "label": "Score by rule",
+          "detail": "Classify the lead",
+          "sources": [
+            "1"
+          ]
+        },
+        {
+          "icon": "spark",
+          "label": "Ollama chain",
+          "detail": "Explain the result",
+          "sources": [
+            "1"
+          ]
+        }
+      ],
+      "note": "Missing fields produce a zero score and a review label before the model step."
+    },
+    {
+      "name": "02   Email",
+      "nodes": [
+        {
+          "icon": "mail",
+          "label": "Mock email",
+          "detail": "Normalize fields",
+          "sources": [
+            "2"
+          ]
+        },
+        {
+          "icon": "spark",
+          "label": "Ollama chain",
+          "detail": "Propose a reply",
+          "sources": [
+            "2"
+          ]
+        },
+        {
+          "icon": "code",
+          "label": "Format draft",
+          "detail": "Set review flag",
+          "sources": [
+            "2"
+          ]
+        }
+      ],
+      "note": "Invalid JSON triggers a review fallback. This workflow never sends the reply."
+    },
+    {
+      "name": "03   Support",
+      "nodes": [
+        {
+          "icon": "support",
+          "label": "Mock ticket",
+          "detail": "Normalize message",
+          "sources": [
+            "3"
+          ]
+        },
+        {
+          "icon": "shield",
+          "label": "Policy checks",
+          "detail": "Flag sensitive topics",
+          "sources": [
+            "3"
+          ]
+        },
+        {
+          "icon": "bubble",
+          "label": "Ollama + formatter",
+          "detail": "Draft a response",
+          "sources": [
+            "3"
+          ]
+        }
+      ],
+      "note": "The formatter uses a fallback reply for invalid JSON. Policy and input checks govern review."
+    },
+    {
+      "name": "04   Research",
+      "nodes": [
+        {
+          "icon": "book",
+          "label": "Supplied sources",
+          "detail": "Normalize request",
+          "sources": [
+            "4"
+          ]
+        },
+        {
+          "icon": "search",
+          "label": "Evidence checks",
+          "detail": "Flag thin context",
+          "sources": [
+            "4"
+          ]
+        },
+        {
+          "icon": "text",
+          "label": "Ollama + formatter",
+          "detail": "Build a brief",
+          "sources": [
+            "4"
+          ]
+        }
+      ],
+      "note": "Limited evidence, low confidence or a missing summary can require human review."
+    }
+  ],
+  "architecture": [
+    {
+      "name": "Model connection",
+      "nodes": [
+        {
+          "icon": "spark",
+          "label": "Ollama chat model",
+          "detail": "Model input to chain",
+          "sources": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        {
+          "icon": "flow",
+          "label": "Basic LLM Chain",
+          "detail": "Run on prepared data",
+          "sources": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        {
+          "icon": "text",
+          "label": "Text result",
+          "detail": "Used by each workflow",
+          "sources": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "note": "The lead chain ends here. Email, support and research have downstream formatting nodes."
+    },
+    {
+      "name": "Standalone V2 queue",
+      "nodes": [
+        {
+          "icon": "shield",
+          "label": "Python intake",
+          "detail": "Check lead fields",
+          "sources": [
+            "5"
+          ]
+        },
+        {
+          "icon": "calc",
+          "label": "Rules engine",
+          "detail": "Score and explain",
+          "sources": [
+            "5"
+          ]
+        },
+        {
+          "icon": "db",
+          "label": "SQLite queue",
+          "detail": "Review selected leads",
+          "sources": [
+            "5"
+          ]
+        }
+      ],
+      "note": "Repeated fingerprints are rejected. This separate path does not call Ollama."
+    }
+  ],
+  "social": {
+    "icon": "spark",
+    "title": [
+      "Where should",
+      "a person step in?"
+    ],
+    "items": [
+      {
+        "icon": "mail",
+        "label": "Email drafts",
+        "detail": "Flag malformed model output for review.",
+        "sources": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "icon": "support",
+        "label": "Support requests",
+        "detail": "Identify sensitive topics before drafting.",
+        "sources": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      {
+        "icon": "book",
+        "label": "Research briefs",
+        "detail": "Call out gaps in the supplied evidence.",
+        "sources": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      }
+    ]
+  },
+  "revision": "56383c95005eaf8f0833dbc4de6b52754a7f269c",
+  "visibility": "Public"
+}
