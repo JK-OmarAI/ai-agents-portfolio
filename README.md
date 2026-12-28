@@ -17,12 +17,9 @@ Four local n8n workflows show how to combine explicit rules with Ollama. Each pr
 
 Four manual workflows use sample inputs. The separate V2 scoring queue runs without a language model.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/visual-architecture/workflow-dark.png">
-  <img src="docs/visual-architecture/workflow-light.png" alt="AI Agents Portfolio · 01   Sales · 02   Email · 03   Support · 04   Research" width="100%">
-</picture>
+<img src="docs/visual-architecture/workflow-dark.png" alt="AI Agents Portfolio · 01   Sales · 02   Email · 03   Support · 04   Research" width="100%">
 
-[Light SVG](docs/visual-architecture/workflow-light.svg) · [Dark SVG](docs/visual-architecture/workflow-dark.svg) · [Source references](docs/visual-architecture/SOURCES.md) · [Editable data](docs/visual-architecture/diagram.json)
+[BLACKWALL SVG](docs/visual-architecture/workflow-dark.svg) · [Source references](docs/visual-architecture/SOURCES.md) · [Editable data](docs/visual-architecture/diagram.json)
 
 <details>
 <summary>System architecture</summary>
